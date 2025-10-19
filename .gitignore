@@ -1,0 +1,11 @@
+node_modules/
+.playwright-report/
+playwright-report/
+.test-results/
+test-results/
+blob-report/
+trace.zip
+*.log
+.DS_Store
+coverage/
+dist/
