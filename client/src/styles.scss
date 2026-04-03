@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/*
+ * CP – Comboios de Portugal brand palette
+ *   Dark green  #1D3D1C  (top navigation bar)
+ *   Brand green #3D7C1A  (logo, links, primary actions)
+ *   Orange      #E8751A  (accent, warnings, highlights)
+ */
+html {
+  --cp-green-dark:  #1d3d1c;
+  --cp-green:       #3d7c1a;
+  --cp-green-light: #d4edba;
+  --cp-orange:      #e8751a;
+  --cp-orange-light:#fde8d4;
+  --cp-on-green:    #ffffff;
+  --cp-on-orange:   #ffffff;
+
+  /* Angular Material M3 primary → CP green */
+  --mat-sys-primary:              #3d7c1a;
+  --mat-sys-on-primary:           #ffffff;
+  --mat-sys-primary-container:    #d4edba;
+  --mat-sys-on-primary-container: #0a2000;
+
+  /* Secondary → CP orange */
+  --mat-sys-secondary:              #e8751a;
+  --mat-sys-on-secondary:           #ffffff;
+  --mat-sys-secondary-container:    #fde8d4;
+  --mat-sys-on-secondary-container: #2d1600;
+
+  /* Datepicker */
+  --mat-datepicker-calendar-date-selected-state-background-color: #3d7c1a;
+  --mat-datepicker-calendar-date-selected-state-text-color:       #ffffff;
+  --mat-datepicker-calendar-date-today-outline-color:             #3d7c1a;
+  --mat-datepicker-toggle-active-state-icon-color:                #3d7c1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  background: #f4f4f4;
+}

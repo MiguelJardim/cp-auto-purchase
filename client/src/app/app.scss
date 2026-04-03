@@ -1,0 +1,15 @@
+.toolbar {
+  background: var(--cp-green-dark) !important;
+  color: var(--cp-on-green) !important;
+  gap: 12px;
+
+  mat-icon {
+    color: var(--cp-on-green);
+  }
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}

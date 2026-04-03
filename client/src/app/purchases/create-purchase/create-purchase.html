@@ -1,0 +1,94 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Schedule a Purchase</mat-card-title>
+      <mat-card-subtitle>
+        The browser will open automatically at the scheduled time and navigate up to the payment step.
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <h3 class="section-label">Journey</h3>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>From</mat-label>
+            <input matInput formControlName="from" placeholder="e.g. Lisboa - Santa Apolónia" />
+            @if (form.get('from')?.invalid && form.get('from')?.touched) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>To</mat-label>
+            <input matInput formControlName="to" placeholder="e.g. Porto - Campanhã" />
+            @if (form.get('to')?.invalid && form.get('to')?.touched) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Travel Date</mat-label>
+            <input matInput [matDatepicker]="travelPicker" formControlName="travelDate"
+                   placeholder="DD/MM/YYYY" readonly />
+            <mat-datepicker-toggle matIconSuffix [for]="travelPicker" />
+            <mat-datepicker #travelPicker />
+            @if (form.get('travelDate')?.invalid && form.get('travelDate')?.touched) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Departure Time</mat-label>
+            <input matInput type="time" formControlName="departureTime" />
+            @if (form.get('departureTime')?.invalid && form.get('departureTime')?.touched) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <h3 class="section-label">Schedule automation</h3>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Run on date</mat-label>
+            <input matInput [matDatepicker]="scheduledPicker" formControlName="scheduledDate"
+                   placeholder="DD/MM/YYYY" readonly />
+            <mat-datepicker-toggle matIconSuffix [for]="scheduledPicker" />
+            <mat-datepicker #scheduledPicker />
+            @if (form.get('scheduledDate')?.invalid && form.get('scheduledDate')?.touched) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Run at time</mat-label>
+            <input matInput type="time" formControlName="scheduledTime" />
+            <mat-hint>When the automation should start</mat-hint>
+            @if (form.get('scheduledTime')?.invalid && form.get('scheduledTime')?.touched) {
+              <mat-error>Required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/">Cancel</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid || submitting"
+          >
+            <mat-icon>schedule</mat-icon>
+            Schedule Purchase
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
