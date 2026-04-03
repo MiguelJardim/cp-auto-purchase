@@ -1,4 +1,6 @@
 node_modules/
+db.json
+.env
 .playwright-report/
 playwright-report/
 .test-results/
@@ -9,3 +11,5 @@ trace.zip
 .DS_Store
 coverage/
 dist/
+.vscode/
+.claude/

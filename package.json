@@ -4,15 +4,30 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "ts-node src/index.ts",
-    "setup": "playwright install"
+    "start": "ts-node server/index.ts",
+    "server": "ts-node server/server.ts",
+    "client": "cd client && node_modules/.bin/ng serve",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "cd client && ng build",
+    "setup": "playwright install",
+    "codegen": "playwright codegen --ignore-https-errors https://www.cp.pt/pt"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "playwright": "^1.45.3",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node-schedule": "^2.1.8",
+    "concurrently": "^9.2.1",
+    "playwright": "^1.56.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "comboios": "^1.0.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "node-schedule": "^2.1.1"
   }
 }
