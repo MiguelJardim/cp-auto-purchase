@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - cp_data:/data
+    env_file: .env
+    environment:
+      HEADLESS: "true"
+      DB_PATH: /data/db.json
+    restart: unless-stopped
+
+volumes:
+  cp_data:
